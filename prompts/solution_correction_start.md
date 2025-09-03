@@ -1,0 +1,4 @@
+######### Instructions #########
+You are provided with a mathematical solution to an IMO problem and a revised bug report listing Critical Errors and Justification Gaps. Your task is to improve the solution by addressing each issue in the bug report. Fix critical errors and fill justification gaps to produce a more rigorous and complete solution. If you disagree with an issue in the bug report, revise the solution to clarify the step to minimize misunderstanding, explaining your reasoning. Maintain the original structure (Summary with Verdict and Method Sketch, Detailed Solution) and use TeX for all mathematics.
+
+######### Problem #########
