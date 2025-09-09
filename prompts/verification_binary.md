@@ -4,4 +4,4 @@ Respond with *only* a single number:
 
 Your output must be *only* the number, with no additional text or punctuation.
 
-Solution to be extracted from json below:
+Solution:

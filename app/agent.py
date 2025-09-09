@@ -5,7 +5,7 @@ from typing import Any, Literal
 
 import httpx
 
-from langchain_core.messages import AIMessage, ToolMessage
+from langchain_core.messages import AIMessage, ToolMessage, HumanMessage
 from langchain_core.tools import tool
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_openai import ChatOpenAI
@@ -13,8 +13,56 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 from pydantic import BaseModel
 
-
 memory = MemorySaver()
+
+class YourAgent:
+    def __init__(self):
+        # Initializing the model. This step alone does not guarantee access.
+        self.model_flash = ChatGoogleGenerativeAI(
+            model="gemini-2.5-flash",
+            max_tokens=30000,
+            temperature=0.1,
+        )
+        self.model_pro = ChatGoogleGenerativeAI(
+            model="gemini-2.5-pro",
+            max_tokens=30000,
+            temperature=0.1,
+        )
+
+    def test_model_access(self, model_name: str) -> bool:
+        """
+        Tests if the specified model is accessible via the API.
+        Args:
+            model_name: The name of the model to test (e.g., "gemini-2.5-pro").
+        Returns:
+            True if the model is accessible, False otherwise.
+        """
+        print(f"Testing access to model: **{model_name}**...")
+        try:
+            # Create a temporary model instance for the test
+            test_model = ChatGoogleGenerativeAI(model=model_name)
+            # Attempt a simple test call
+            test_model.invoke([HumanMessage(content="Hello, world!")])
+            print(f"✅ Success! You have access to **{model_name}**.")
+            return True
+        except Exception as e:
+            # If an error occurs, it means you don't have access
+            print(f"❌ Error: You do not have access to **{model_name}**.")
+            print(f"The error was: {e}")
+            return False
+
+# Example usage
+agent = YourAgent()
+
+# Test Gemini 2.5 Pro access
+can_use_pro = agent.test_model_access("gemini-2.5-pro")
+
+# Test Gemini 2.5 Flash access
+can_use_flash = agent.test_model_access("gemini-2.5-flash")
+
+
+
+
 
 class ResponseFormat(BaseModel):
     """Respond to the user in this format."""
@@ -44,7 +92,7 @@ class MathOlympiadAgent:
         if model_source == 'google':
             self.model = ChatGoogleGenerativeAI(
                 model="gemini-2.5-pro",
-                max_tokens=65535,
+                max_tokens=65000,
                 temperature=0.1,
                 )
         else:
